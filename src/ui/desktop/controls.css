@@ -564,10 +564,12 @@ html[data-theme=dark] .mobile-book .book .desktop-task-editor .paper-input {
 /* Keep the optional note and alternate action from moving the recommendation. */
 html[data-web-controls] .mobile-book .book #homeWorkspace {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 44px minmax(222px, 1fr) 76px;
 }
 html[data-web-controls] .mobile-book #homeWorkspace .home-focus {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 44px;
   align-content: center;
   justify-content: stretch;
@@ -576,6 +578,7 @@ html[data-web-controls] .mobile-book #homeWorkspace .home-focus {
 }
 html[data-web-controls] .mobile-book #homeWorkspace .rec:has(#start) {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 76px 44px 44px;
   justify-items: center;
   gap: 0;
