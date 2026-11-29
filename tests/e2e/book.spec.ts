@@ -18,9 +18,16 @@ async function nav(page: Page, route: string) { await page.locator(`.bookmarks [
 test('empty library, real first activity, pause, navigation, finish and continuation', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
-  await page.locator('#quickName').fill('读书'); await page.locator('#addFirstTask').click();
+  await page.locator('#quickName').fill('读书'); await page.locator('#quickName').press('Enter');
   await expect(page.locator('#recommendedTaskName')).toHaveText('读书');
-  await page.locator('#start').click(); await expect(page.locator('#timer')).toBeVisible();
+  const start = page.locator('#start');
+  await expect(start).toBeFocused();
+  await expect(start).toHaveCSS('outline-style', 'none');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(start).toBeFocused();
+  await expect(start).toHaveCSS('outline-style', 'solid');
+  await page.keyboard.press('Enter'); await expect(page.locator('#timer')).toBeVisible();
   await page.locator('#pauseTimer').click(); await expect(page.locator('#pauseTimer')).toHaveText('继续');
   await nav(page, 'tasks'); await expect(page.locator('#floatingTimer')).toBeVisible();
   await page.locator('.task-play').click(); await expect(page.locator('#timerName')).toHaveText('读书');
@@ -38,7 +45,13 @@ test('task groups, cancelled drafts, validation, unchanged save and deletion cla
   await seed(page, data(11)); await nav(page, 'tasks');
   await expect(page.locator('.task-strip')).toHaveCount(10);
   await page.locator('#tasks-next').click(); await expect(page.locator('.task-strip')).toHaveCount(1);
-  await page.locator('.task-edit').click(); await page.locator('#name').fill('未保存草稿'); await page.locator('#cancelActivity').click();
+  await page.locator('.task-edit').click();
+  await expect(page.locator('#close')).toBeHidden();
+  await expect(page.locator('.clear-description')).toBeVisible();
+  await page.locator('#name').fill('未保存草稿'); await page.locator('#cancelActivity').click();
+  await page.locator('.small-action').click();
+  await expect(page.locator('#close')).toBeVisible();
+  await page.locator('#close').click();
   expect((await main(page)).tasks[10].name).toBe('活动 11');
   await page.locator('.task-edit').click(); await page.locator('#name').fill('   '); await page.locator('#saveActivity').click();
   await expect(page.locator('#name')).toHaveAttribute('aria-invalid', 'true'); await expect(page.locator('#modal')).toBeVisible();

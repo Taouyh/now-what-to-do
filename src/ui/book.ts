@@ -219,7 +219,9 @@ export function mountBook(app: Runtime) {
       byId<HTMLDetailsElement>('activityOptions').open = true;
       byId('activityError').textContent = '';
       byId('name').setAttribute('aria-invalid', 'false');
-      remove.hidden = !byId<HTMLInputElement>('tid').value;
+      const editing = Boolean(byId<HTMLInputElement>('tid').value);
+      remove.hidden = !editing;
+      byId('close').hidden = editing && document.documentElement.hasAttribute('data-web-controls');
     },
     onEditorClose() { viewport.close(); },
   });

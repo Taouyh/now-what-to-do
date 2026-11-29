@@ -861,7 +861,19 @@ function saveActivity({id='',name,requirements={computer:false,audio:false,speec
   random({keepCurrent:true});notify(tr('活动已保存。'));return true;
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();saveActivity({id:$('tid').value,name:$('name').value,requirements:{computer:$('computer').checked,audio:$('requiresAudio').checked,speech:$('requiresSpeech').checked,uninterrupted:$('requiresUninterrupted').checked},description:$('desc').value})},true);
-$('quickAddForm').addEventListener('submit',e=>{e.preventDefault();if(saveActivity({name:$('quickName').value},$('quickName'))){$('quickName').value='';$('start')?.focus({preventScroll:true})}});
+$('quickAddForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const name = $('quickName');
+  if (!saveActivity({name: name.value}, name)) return;
+  name.value = '';
+  const start = $('start');
+  if (!start) return;
+  if (webControls) {
+    start.classList.add('first-task-focus');
+    start.addEventListener('blur', () => start.classList.remove('first-task-focus'), {once: true});
+  }
+  start.focus({preventScroll: true});
+});
 function restoreTimer(){
   const x=timerState();if(!x)return;
   if(!timerTask(x)){protectData(tr('活动计时关联的任务信息缺失。原始计时已保留，请导出计时原文后检查。'));return}

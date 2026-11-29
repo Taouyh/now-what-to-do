@@ -109,6 +109,10 @@
   font-size: clamp(20px, 1.9cqw, 25px);
 }
 
+.book #start.first-task-focus:focus-visible {
+  outline: none;
+}
+
 .book #homeWorkspace:has(.inline-control-time) #rec #start > img {
   display: none;
 }
