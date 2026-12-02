@@ -1,6 +1,10 @@
 # Now What workflow
 
 Help people with free time choose one feasible activity and start quickly.
+
+- Clarify intent before acting on a major decision. Present the numbered proposal, then wait for the owner's explicit confirmation of its ID and name. Reopen a confirmed decision as proposed when its substance is reconsidered.
+- Start each folder guide with its purpose. For multiple tasks, use short bullets with one primary entry per task. Keep detailed instructions in the linked file.
+
 Follow these stages in order. Open only the current stage guide and its required inputs.
 
 | Stage | Guide |
