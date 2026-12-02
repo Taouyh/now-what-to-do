@@ -14,7 +14,7 @@ if (!(Test-Path $platform) -or !(Test-Path (Join-Path $tools 'aapt2.exe'))) { th
 if (!(Test-Path (Join-Path $JavaHome 'bin/javac.exe'))) { throw 'JDK 17 or newer is required. Provide -JavaHome.' }
 $env:JAVA_HOME = $JavaHome
 $env:PATH = (Join-Path $JavaHome 'bin') + ';' + $env:PATH
-$work = Join-Path $root ('android/.build/'+[Guid]::NewGuid().ToString('N'))
+$work = Join-Path $root ('apps/android/.build/'+[Guid]::NewGuid().ToString('N'))
 $assets = Join-Path $work 'assets'
 $generated = Join-Path $work 'generated'
 $classes = Join-Path $work 'classes'
@@ -24,11 +24,11 @@ New-Item -ItemType Directory -Path $work,$assets,$generated,$classes,$dex,$out -
 Copy-Item -Path "$root/dist/web/*" -Destination $assets -Recurse -Force
 $html = [IO.File]::ReadAllText((Join-Path $root 'dist/web/index.html')).Replace('<!-- native-bridge -->','<script src="native-android.js"></script>')
 [IO.File]::WriteAllText((Join-Path $assets 'index.html'),$html,[Text.UTF8Encoding]::new($false))
-Copy-Item -LiteralPath (Join-Path $root 'android/native-android.js') -Destination $assets
+Copy-Item -LiteralPath (Join-Path $root 'apps/android/native-android.js') -Destination $assets
 function Run-Tool($exe,[string[]]$toolArgs) { & $exe @toolArgs; if ($LASTEXITCODE -ne 0) { throw "Tool failed: $exe ($LASTEXITCODE)" } }
-Run-Tool (Join-Path $tools 'aapt2.exe') @('compile','--dir',(Join-Path $root 'android/res'),'-o',(Join-Path $work 'resources.zip'))
-Run-Tool (Join-Path $tools 'aapt2.exe') @('link','-o',(Join-Path $work 'resources.apk'),'--manifest',(Join-Path $root 'android/AndroidManifest.xml'),'-I',$platform,'--java',$generated,'-A',$assets,(Join-Path $work 'resources.zip'))
-$sources = @(Get-ChildItem (Join-Path $root 'android/src'),$generated -Recurse -File -Filter '*.java' | ForEach-Object {$_.FullName})
+Run-Tool (Join-Path $tools 'aapt2.exe') @('compile','--dir',(Join-Path $root 'packaging/android/res'),'-o',(Join-Path $work 'resources.zip'))
+Run-Tool (Join-Path $tools 'aapt2.exe') @('link','-o',(Join-Path $work 'resources.apk'),'--manifest',(Join-Path $root 'packaging/android/AndroidManifest.xml'),'-I',$platform,'--java',$generated,'-A',$assets,(Join-Path $work 'resources.zip'))
+$sources = @(Get-ChildItem (Join-Path $root 'apps/android/src'),$generated -Recurse -File -Filter '*.java' | ForEach-Object {$_.FullName})
 $sourceList = Join-Path $work 'sources.txt'
 [IO.File]::WriteAllLines($sourceList,($sources | ForEach-Object {'"'+$_.Replace('\','/')+'"'}),[Text.UTF8Encoding]::new($false))
 Run-Tool (Join-Path $JavaHome 'bin/javac.exe') @('-J-Duser.language=en','-encoding','UTF-8','--release','8','-classpath',$platform,'-d',$classes,('@'+$sourceList))

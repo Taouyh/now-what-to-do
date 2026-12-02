@@ -26,7 +26,7 @@ foreach($name in @('paper-left','paper-right','bookmark','scroll-paper','environ
 $oldMap=Join-Path $payload 'web/app.js.map'
 if(Test-Path -LiteralPath $oldMap){Remove-Item -LiteralPath $oldMap}
 if(Test-Path -LiteralPath "$payload/web/i18n.js"){Remove-Item -LiteralPath "$payload/web/i18n.js"}
-Copy-Item "$root/desktop/webview2/native-webview2.js" $payload -Force
+Copy-Item "$root/apps/desktop/webview2/native-webview2.js" $payload -Force
 Copy-Item "$sdk/LICENSE.txt" "$payload/LICENSE-WebView2.txt" -Force
 Copy-Item "$sdk/NOTICE.txt" "$payload/NOTICE-WebView2.txt" -Force
 $vswhere=Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
@@ -34,9 +34,9 @@ $visualStudio=(& $vswhere -latest -products '*' -requires Microsoft.VisualStudio
 if(!$visualStudio){throw 'Install Visual Studio Build Tools with Desktop development with C++ and Windows SDK.'}
 $build=Join-Path $output 'native-build'
 New-Item -ItemType Directory -Force $build | Out-Null
-$rc="1 ICON ""$($root.Replace('\','/'))/packaging/icon.ico""`r`n1 VERSIONINFO`r`nFILEVERSION $($version.Replace('.',',')),0`r`nPRODUCTVERSION $($version.Replace('.',',')),0`r`nBEGIN`r`n BLOCK ""StringFileInfo"" BEGIN`r`n BLOCK ""040904b0"" BEGIN`r`n VALUE ""ProductName"", ""Now What""`r`n VALUE ""FileDescription"", ""Now What - native WebView2 host""`r`n VALUE ""FileVersion"", ""$version""`r`n VALUE ""LegalCopyright"", ""MIT - Taouyh""`r`n END`r`n END`r`n BLOCK ""VarFileInfo"" BEGIN`r`n VALUE ""Translation"", 0x409, 1200`r`n END`r`nEND`r`n"
+$rc="1 ICON ""$($root.Replace('\','/'))/packaging/icons/icon.ico""`r`n1 VERSIONINFO`r`nFILEVERSION $($version.Replace('.',',')),0`r`nPRODUCTVERSION $($version.Replace('.',',')),0`r`nBEGIN`r`n BLOCK ""StringFileInfo"" BEGIN`r`n BLOCK ""040904b0"" BEGIN`r`n VALUE ""ProductName"", ""Now What""`r`n VALUE ""FileDescription"", ""Now What - native WebView2 host""`r`n VALUE ""FileVersion"", ""$version""`r`n VALUE ""LegalCopyright"", ""MIT - Taouyh""`r`n END`r`n END`r`n BLOCK ""VarFileInfo"" BEGIN`r`n VALUE ""Translation"", 0x409, 1200`r`n END`r`nEND`r`n"
 [IO.File]::WriteAllText("$build/app.rc",$rc,[Text.UTF8Encoding]::new($false))
-$response=@('/nologo','/std:c++17','/EHsc','/MT','/O1','/utf-8','/DWINVER=0x0A00','/D_WIN32_WINNT=0x0A00',"/I""$sdk\build\native\include""","/Fo""$build\main.obj""","/Fe""$payload\Now What.exe""","""$root\desktop\webview2\main.cpp""",' /link /SUBSYSTEM:WINDOWS',"""$build\app.res""","""$sdk\build\native\x64\WebView2LoaderStatic.lib""",'user32.lib gdi32.lib shell32.lib shlwapi.lib ole32.lib windowsapp.lib comdlg32.lib version.lib advapi32.lib propsys.lib') -join "`r`n"
+$response=@('/nologo','/std:c++17','/EHsc','/MT','/O1','/utf-8','/DWINVER=0x0A00','/D_WIN32_WINNT=0x0A00',"/I""$sdk\build\native\include""","/Fo""$build\main.obj""","/Fe""$payload\Now What.exe""","""$root\apps\desktop\webview2\main.cpp""",' /link /SUBSYSTEM:WINDOWS',"""$build\app.res""","""$sdk\build\native\x64\WebView2LoaderStatic.lib""",'user32.lib gdi32.lib shell32.lib shlwapi.lib ole32.lib windowsapp.lib comdlg32.lib version.lib advapi32.lib propsys.lib') -join "`r`n"
 [IO.File]::WriteAllText("$build/build.rsp",$response,[Text.UTF8Encoding]::new($false))
 $batch="@echo off`r`ncall ""$visualStudio\VC\Auxiliary\Build\vcvars64.bat"" >nul`r`nif errorlevel 1 exit /b 1`r`nrc.exe /nologo /fo ""$build\app.res"" ""$build\app.rc""`r`nif errorlevel 1 exit /b 1`r`ncl.exe @""$build\build.rsp""`r`nexit /b %errorlevel%`r`n"
 [IO.File]::WriteAllText("$build/compile.cmd",$batch,[Text.UTF8Encoding]::new($false))
@@ -54,6 +54,6 @@ $uninstallLines+=@(Get-ChildItem -LiteralPath $webRoot -Recurse -Directory | Sor
 })
 $uninstallManifest=Join-Path $build 'web-uninstall.nsh'
 [IO.File]::WriteAllLines($uninstallManifest,$uninstallLines,[Text.UTF8Encoding]::new($false))
-& $NsisPath /V2 "/DROOT=$root" "/DPAYLOAD=$payload" "/DBOOTSTRAP=$bootstrap" "/DOUTPUT=$installer" "/DVERSION=$version" "/DWEB_UNINSTALL=$uninstallManifest" "$root/packaging/windows-webview2.nsi"
+& $NsisPath /V2 "/DROOT=$root" "/DPAYLOAD=$payload" "/DBOOTSTRAP=$bootstrap" "/DOUTPUT=$installer" "/DVERSION=$version" "/DWEB_UNINSTALL=$uninstallManifest" "$root/packaging/windows/windows-webview2.nsi"
 if($LASTEXITCODE -ne 0){throw 'NSIS installer build failed.'}
 Write-Output "Built $installer"

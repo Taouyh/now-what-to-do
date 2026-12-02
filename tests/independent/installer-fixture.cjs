@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{spawnSync}=require('node:child_process');
-const root=path.resolve(__dirname,'../..'),out=path.join(root,'docs/development/book-c-2026-11-05/independent-evidence'),testRoot=path.join(root,'test-artifacts');
+const root=path.resolve(__dirname,'../..'),out=path.join(root,'test-artifacts/independent'),testRoot=path.join(root,'test-artifacts');
 const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 function inside(p){assert.ok(path.resolve(p).startsWith(testRoot+path.sep),'operation must stay under isolated test-artifacts');}
 const initialInstall=path.join(testRoot,'installer-dEz9Nu','Folder with spaces');inside(initialInstall);

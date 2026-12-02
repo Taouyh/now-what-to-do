@@ -1,6 +1,6 @@
 import {test,expect,type Page} from '@playwright/test';
 import path from 'node:path';
-const out=path.resolve('docs/development/book-c-2026-11-05/independent-evidence');
+const out=path.resolve('test-artifacts/independent');
 async function seed(page:Page,dark=false){await page.addInitScript(dark=>localStorage.setItem('whatToDoData',JSON.stringify({version:2,goals:[],tasks:Array.from({length:11},(_,i)=>({id:`defect-${i}`,name:i?'短任务 '+i:'超长名称 / Long title / 日本語 '.repeat(15),description:'长说明\n'.repeat(300),requirements:{computer:false,audio:false,speech:false,uninterrupted:false}})),completed:[],preferences:{time:15,language:'zh-CN',conditions:{computer:false,audio:false,speech:false,interrupted:false}},theme:dark?'dark':'light'})),dark);await page.goto('/');}
 const nav=async(page:Page,p:string)=>page.locator(`.bookmarks [data-page="${p}"]`).click();
 test('P1 narrow screen permits real user scrolling to the task pager',async({page})=>{await page.setViewportSize({width:390,height:844});await seed(page);await nav(page,'tasks');await page.mouse.move(180,500);await page.mouse.wheel(0,700);await page.waitForTimeout(200);await page.screenshot({path:path.join(out,'failure-P1-mobile-scroll.png'),animations:'disabled'});expect(await page.evaluate(()=>scrollY),'scroll must reveal below-viewport tasks and pager').toBeGreaterThan(0);});

@@ -1,7 +1,7 @@
 import {test,expect,type Page} from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
-const out=path.resolve('docs/development/book-c-2026-11-05/calendar-independent-evidence');
+const out=path.resolve('test-artifacts/calendar-independent');
 async function boot(page:Page,theme='light',language='zh-CN',manyLongRecords=false){
  const now=Date.now();const names=['读书','学日语','Take a walk','ストレッチ','长活动名称 Long activity 日本語 '.repeat(8),'第六项活动'];
  const completed=names.flatMap((taskName,i)=>Array.from({length:i===0||manyLongRecords&&i===4?9:1},(_,j)=>({recordId:`ind-${i}-${j}`,completionId:`ind-${i}-${j}`,taskId:`ind-${i}`,taskName,startedAt:now-600000+i*10000+j*1000,endedAt:now-599000+i*10000+j*1000,completedAt:new Date(now).toISOString(),actualDurationMs:17000,plannedDuration:15,pausedDurationMs:1000,extensionDurationMs:60000})));

@@ -1,0 +1,3 @@
+# Windows
+
+Keep versioned build inputs here. Regenerate icons with the project icon tool and verify their native or Web consumers.

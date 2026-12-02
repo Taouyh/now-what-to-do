@@ -5,33 +5,21 @@ Follow these stages in order. Open only the current stage guide and its required
 
 | Stage | Guide |
 | --- | --- |
-| 1. Market research | [AGENTS.md](docs/research/AGENTS.md) |
-| 2. Product prototype | [AGENTS.md](docs/prototype/AGENTS.md) |
+| 1. Market research | [AGENTS.md](docs/plans/stages/research/AGENTS.md) |
+| 2. Product prototype | [AGENTS.md](docs/plans/stages/prototype/AGENTS.md) |
 | 3. Product documentation | [AGENTS.md](docs/product/AGENTS.md) |
-| 4. UI/UX design | [AGENTS.md](docs/design/AGENTS.md) |
-| 5. Technical framework research | [AGENTS.md](docs/technology/AGENTS.md) |
-| 6. Technical documentation | [AGENTS.md](docs/technical/AGENTS.md) |
-| 7. Development | [AGENTS.md](docs/development/AGENTS.md) |
-| 8. Deployment | [AGENTS.md](docs/deployment/AGENTS.md) |
+| 4. UI/UX design | [AGENTS.md](docs/plans/stages/design/AGENTS.md) |
+| 5. Technical framework research | [AGENTS.md](docs/plans/stages/technology/AGENTS.md) |
+| 6. Technical documentation | [AGENTS.md](docs/plans/stages/technical/AGENTS.md) |
+| 7. Development | [AGENTS.md](docs/plans/stages/development/AGENTS.md) |
+| 8. Deployment | [AGENTS.md](docs/plans/stages/deployment/AGENTS.md) |
 
-Current stage: 8, deployment authorized on 2026-11-07. Release delivery: `docs/deployment/book-1.4.0/RELEASE.md`. Use C for tasks/calendar and B elsewhere. Preserve v1.3 capabilities unless superseded by the current PRD. Full B/C prototype click verification and participant tests remain incomplete; older stage labels are historical.
-Development delivery: `docs/development/book-c-2026-11-05/IMPLEMENTATION.md`; independent results: `INDEPENDENT-TEST.md` in the same directory. Do not infer Android-device, upgrade, or participant acceptance from web tests.
-Research delivery: `docs/research/market-2026-11-01/REPORT.md`.
-Prototype draft: `docs/prototype/free-time-start-2026-11-01/README.md`.
-Product delivery: `docs/product/book-c-2026-11-04/PRD.md`; interactions: `docs/product/book-c-2026-11-04/INTERACTIONS.md`.
-Design delivery: `docs/design/free-time-start-2026-11-01/V13-ITERATION.md`.
-Latest verified web design mapping: `docs/deployment/web-1.4.3-2026-11-12/FIGMA-VERIFICATION.md`; native mapping: `docs/deployment/native-review-1.4.3-2026-11-12/FIGMA-VERIFICATION.md`. Earlier reports remain historical.
-Current publication: web and Windows 1.4.4, Android 1.4.4 build 11. See docs/deployment/release-1.4.4-2026-11-26/RELEASE.md. Previous acceptance and verification reports are historical.
-Windows 1.4.3 was accepted by the user. Android build 10 removes the vibration settings control: `docs/deployment/android-no-vibration-2026-11-12/IMPLEMENTATION.md`; this supersedes earlier requirements to display that control while retaining saved reminder-data compatibility.
-Current timer correction: `docs/deployment/always-sound-2026-11-11/IMPLEMENTATION.md`. No Sound option: always request one timely sound, ignore old mute preferences, never replay missed alerts. Automatic reminders have no activation button; screen-off keeps running to the deadline. Android build 10 removes the vibration control while preserving saved reminder data. Physical OS/device notification and upgrade acceptance remain pending.
-Web source and verified design: `docs/deployment/web-drag-2026-11-09/IMPLEMENTATION.md`.
-Release introduction design sync: `docs/deployment/promo-videos-2026-11-12/FIGMA-SYNC.md`.
-Use Figma account `3966592487` for this project. Verify the active account before accessing project designs in each Figma session.
-For future design work, hand off to the existing `NowWhat | Figma UI 设计稿` chat or open a new worktree chat. The user allowed the 2026-11-12 home wireframe update in this chat as an exception.
-After interface or interaction changes are finalized, open a separate GPT chat in a new worktree to synchronize the affected Figma pages or components with the verified implementation.
-Framework: `docs/technology/book-c-2026-11-05/FRAMEWORK.md`.
-Technical delivery: `docs/technical/book-c-2026-11-05/TECHNICAL.md`; workflow: `WORKFLOW.md`; independent-window testing: `TEST-HANDOFF.md` in the same directory.
-After implementation, require a separate GPT window to test a fixed commit in an isolated worktree/profile before merging `design/minimal-ui` into `master`. Preserve existing uncommitted changes; do not rebuild the repository or rewrite history without a concrete reason.
-After research, establish [development](docs/rules/development.md), [product](docs/rules/product.md), and [design](docs/rules/design.md) rules.
-Earlier artifacts are background, not approved requirements. Preserve existing user changes.
-Keep every AGENTS.md short and in English. This workflow applies only to this repository.
+Current stage: 8, authorized 2026-11-07. [Release 1.4.4](docs/evidence/release-1.4.4/2026-11-26.md) covers Web, Windows and Android build 11. Use C for tasks/calendar and B elsewhere. Preserve v1.3 capabilities unless the [current PRD](docs/product/PRD.md) supersedes them.
+
+Use [DESIGN.md](DESIGN.md) for design rules and verified mappings. Use Figma account 3966592487 and verify it at each session. Hand off design work to the existing NowWhat Figma UI design chat or a new worktree chat. After finalized interface or interaction changes, synchronize the affected Figma components in a separate worktree chat.
+
+Always request one timely sound, ignore saved mute preferences and never replay missed alerts. Screen-off timing continues to the deadline. Automatic reminders have no activation button. Preserve saved reminder data when omitting the Android vibration control. Windows 1.4.3 was accepted. Physical notification, device upgrade, full prototype and participant acceptance remain pending.
+
+Preserve uncommitted work, personal data and historical evidence. Have a separate GPT chat test a fixed commit in an isolated worktree and profile before integration into master. Follow the [acceptance handoff](docs/plans/independent-acceptance.md). A push to master can publish Pages. Respect release authority.
+
+After research, maintain the [development](docs/rules/development.md), [product](docs/rules/product.md) and [design](docs/rules/design.md) rules. Earlier deliverables are historical unless the current requirements adopt them. Keep folder guides concise and in English.

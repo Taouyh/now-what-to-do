@@ -51,7 +51,7 @@
 - Android は新しい WebView が必要です。パッケージと署名は確認済みですが、実機での動作は未検証です。
 - 1.1–1.4 からは上書きで更新できます。データの保存場所は同じです。Android は先にアンインストールしないでください。
 - **Windows 1.0** からは、旧版でバックアップを書き出し、新版の設定で復元してください。自動移行はありません。進行中のタイマーはバックアップに含まれません。
-- [すべてのリリース](https://github.com/Taouyh/now-what-to-do/releases) · [詳しいインストール・更新手順](docs/installable-builds.md)
+- [すべてのリリース](https://github.com/Taouyh/now-what-to-do/releases) · [詳しいインストール・更新手順](docs/architecture/native-packages.md)
 
 </details>
 
@@ -78,7 +78,7 @@
 
 1.4 はブック版です。GitHub Pages は `master` からアプリと3言語の紹介ページをビルドします。Node.js 24 で `npm ci` と `npm run web` を実行してください。
 
-[Windows / Android のビルド](docs/installable-builds.md) · [紹介ページの公開](docs/site-and-readme.md)
+[Windows / Android のビルド](docs/architecture/native-packages.md) · [紹介ページの公開](docs/architecture/website-publication.md)
 
 <a id="license"></a>
 ## ライセンス
@@ -88,3 +88,9 @@
 [PC版デモ](https://taouyh.github.io/now-what-to-do/about/#demo) · [Android版デモ](https://taouyh.github.io/now-what-to-do/about/#android-demo) · [編集可能な Figma 紹介ページ](https://www.figma.com/design/EUoXZR1hDJUUPVAtrDxpE5?node-id=367-4469)
 
 どちらも59秒。英語ナレーション、英語・中国語字幕、穏やかな音楽とクリック音付きです。動画は以前の画面です。現在のWeb版は上のスクリーンショットとオンライン体験で確認できます。
+
+## 開発
+
+ルートで `npm ci`、`npm test`、`npm run build:web` を実行し、`npm run preview` で確認できます。各プラットフォームの実装は `apps/` にあります。[ドキュメント](docs/README.md) · [ビルド](docs/architecture/packaging.md) · [デザイン](DESIGN.md)
+
+Windows では、Web 版をビルドした後、[start-local-web.cmd](scripts/start-local-web.cmd) をダブルクリックするとローカルプレビューが起動します。

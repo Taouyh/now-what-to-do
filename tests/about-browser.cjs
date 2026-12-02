@@ -2,10 +2,10 @@
 // Uses an isolated temporary profile and a local server. Never opens personal browser data.
 const {app,BrowserWindow,Menu}=require('electron');
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http=require('node:http');
-const root=path.resolve(__dirname,'..');
+const root=path.resolve(__dirname,'../dist/site');
 const profile=fs.mkdtempSync(path.join(os.tmpdir(),'nowwhat-about-'));
 app.setPath('userData',profile);app.disableHardwareAcceleration();
-const output=path.join(root,'test-artifacts/about');fs.mkdirSync(output,{recursive:true});
+const output=path.resolve(__dirname,'../test-artifacts/about');fs.mkdirSync(output,{recursive:true});
 const errors=[],prefix='/now-what-to-do/';
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.gif':'image/gif','.mp4':'video/mp4'};
 const server=http.createServer((req,res)=>{

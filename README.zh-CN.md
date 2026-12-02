@@ -51,7 +51,7 @@
 - 安卓需要较新的 WebView；已检查包内容和签名，尚未在真机上验证运行。
 - 从 1.1–1.4 升级可直接覆盖安装，数据位置不变。安卓不要先卸载。
 - 从 **Windows 1.0** 升级：先在旧版导出备份，安装新版后在设置中导入；不会自动迁移。运行中的计时不包含在备份中。
-- [全部版本](https://github.com/Taouyh/now-what-to-do/releases) · [详细安装与升级说明](docs/installable-builds.md)
+- [全部版本](https://github.com/Taouyh/now-what-to-do/releases) · [详细安装与升级说明](docs/architecture/native-packages.md)
 
 </details>
 
@@ -76,9 +76,9 @@
 <a id="development"></a>
 ## 开发与贡献
 
-当前为 1.4 书页版，网页从 master 构建发布。源码需 Node.js 24：执行 `npm ci`，再执行 `npm run web`，打开终端显示的本地地址。开发热更新使用 `npm run dev`，检查使用 `npm test` 与 `npm run test:e2e`。不要直接双击源码 HTML。详见[实施与验证记录](docs/development/book-c-2026-11-05/IMPLEMENTATION.md)。欢迎通过 [Issue](https://github.com/Taouyh/now-what-to-do/issues) 提建议，或提交 Pull Request。
+当前为 1.4 书页版，网页从 master 构建发布。源码需 Node.js 24：执行 `npm ci`，再执行 `npm run web`，打开终端显示的本地地址。开发热更新使用 `npm run dev`，检查使用 `npm test` 与 `npm run test:e2e`。不要直接双击源码 HTML。详见[实施与验证记录](docs/archive/topics/development-book-c-2026-11-05/IMPLEMENTATION.md)。欢迎通过 [Issue](https://github.com/Taouyh/now-what-to-do/issues) 提建议，或提交 Pull Request。
 
-[制作 Windows / 安卓安装包](docs/installable-builds.md) · [发布宣传页](docs/site-and-readme.md)
+[制作 Windows / 安卓安装包](docs/architecture/native-packages.md) · [发布宣传页](docs/architecture/website-publication.md)
 
 <a id="license"></a>
 ## 开源许可
@@ -88,3 +88,9 @@
 [电脑版演示](https://taouyh.github.io/now-what-to-do/about/#demo) · [安卓版本演示](https://taouyh.github.io/now-what-to-do/about/#android-demo) · [可编辑的 Figma 宣传页](https://www.figma.com/design/EUoXZR1hDJUUPVAtrDxpE5?node-id=367-4469)
 
 两段演示均为 59 秒，配有英文旁白、中英双语字幕、轻柔音乐和点击音。视频展示此前界面，当前网页版请以上方截图和在线体验为准。
+
+## 开发入口
+
+从项目根目录运行 `npm ci`、`npm test` 和 `npm run build:web`。运行 `npm run preview` 打开本地预览。三端源代码在 `apps/`，打包输入在 `packaging/`。[项目文档](docs/README.md) · [构建说明](docs/architecture/packaging.md) · [设计](DESIGN.md)
+
+在 Windows 上构建网页版后，双击 [start-local-web.cmd](scripts/start-local-web.cmd) 即可启动本地预览。

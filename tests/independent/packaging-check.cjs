@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-const root=path.resolve(__dirname,'../..'),out=path.join(root,'docs/development/book-c-2026-11-05/independent-evidence');
+const root=path.resolve(__dirname,'../..'),out=path.join(root,'test-artifacts/independent');
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 const expected=JSON.parse(fs.readFileSync(path.join(root,'dist/web/manifest.json'),'utf8'));
 const sources={developerWeb:'D:/code/now-what-to-do/dist/web',copiedPayload:path.join(root,'dist/windows/webview2-unpacked/web'),developerPayload:'D:/code/now-what-to-do/dist/windows/webview2-unpacked/web'};

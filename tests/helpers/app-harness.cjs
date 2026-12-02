@@ -65,7 +65,7 @@ function boot(initial = {}, faults = {}, options = {}) {
       if (value) el.value = value[1];
     }
   }
-  parse(fs.readFileSync(path.join(__dirname, '../../index.html'), 'utf8'));
+  parse(fs.readFileSync(path.join(__dirname, '../../apps/web/index.html'), 'utf8'));
   const choice = (value, on = false) => {
     const el = new Element('button'); el.dataset.v = String(value);
     if (on) el.classList.add('on');
@@ -125,8 +125,8 @@ function boot(initial = {}, faults = {}, options = {}) {
   if (faults.access) Object.defineProperty(context, 'localStorage', { get() { throw storageError('SecurityError'); } });
   let error;
   try {
-    vm.runInContext(fs.readFileSync(path.join(__dirname, '../../i18n.js'), 'utf8'), context, { filename: 'i18n.js' });
-    vm.runInContext(fs.readFileSync(path.join(__dirname, '../../app.js'), 'utf8'), context, { filename: 'app.js' });
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../../apps/web/i18n.js'), 'utf8'), context, { filename: 'i18n.js' });
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../../apps/web/app.js'), 'utf8'), context, { filename: 'app.js' });
   }
   catch (e) { error = e; }
   return {

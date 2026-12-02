@@ -1,6 +1,6 @@
 from pathlib import Path
 from PIL import Image, ImageOps, ImageDraw
-p=Path('docs/development/book-c-2026-11-05/independent-evidence')
+p=Path('test-artifacts/independent')
 for size in ['1600x1000','1280x800','390x844']:
  for language in ['zh-CN','en','ja']:
   files=[p/f'{size}-{language}-{theme}-{route}.png' for theme in ['light','dark'] for route in ['home','tasks','today','settings']]

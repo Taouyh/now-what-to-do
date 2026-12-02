@@ -5,7 +5,7 @@ for much lower cold-start transfer; output is not pixel-identical/lossless.
 """
 from pathlib import Path
 from PIL import Image
-root = Path(__file__).resolve().parents[1] / 'public/assets'
+root = Path(__file__).resolve().parents[1] / 'apps/web/public/assets'
 for name in ['paper-left', 'paper-right', 'environment', 'scroll-paper', 'bookmark', 'task-paper']:
     image = Image.open(root / (name + '.png'))
     image.save(root / (name + '.webp'), quality=85, method=6)

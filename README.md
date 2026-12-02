@@ -53,7 +53,7 @@ Free. No account. Installed apps work offline and start in English; change the l
 - Android needs an up-to-date WebView. Package contents and signing passed independent checks. The owner confirmed the candidate installers before release; automated checks did not run on an Android device.
 - Update from 1.1–1.4 by installing over the existing app. The data location stays the same. Do not uninstall Android first.
 - From **Windows 1.0**, export a backup in the old app, then restore it in the new app's Settings. Migration is manual. Backups do not include a running timer.
-- [All releases](https://github.com/Taouyh/now-what-to-do/releases) · [Detailed installation and upgrade guide](docs/installable-builds.md)
+- [All releases](https://github.com/Taouyh/now-what-to-do/releases) · [Detailed installation and upgrade guide](docs/architecture/native-packages.md)
 
 </details>
 
@@ -78,9 +78,9 @@ Clearing app or browser data can erase your records. Restoring a backup replaces
 <a id="development"></a>
 ## Development & contribution
 
-Version 1.4 is the book edition. GitHub Pages builds `master` and publishes the app and trilingual introduction page together. With Node.js 24, run `npm ci`, then `npm run web` and open the local URL printed in the terminal. Use `npm run dev` for live development, `npm test` and `npm run test:e2e` for checks. Do not open the source HTML directly. See the [implementation and verification record](docs/development/book-c-2026-11-05/IMPLEMENTATION.md). Suggestions in [Issues](https://github.com/Taouyh/now-what-to-do/issues) and Pull Requests are welcome.
+Version 1.4 is the book edition. GitHub Pages builds `master` and publishes the app and trilingual introduction page together. With Node.js 24, run `npm ci`, then `npm run web` and open the local URL printed in the terminal. Use `npm run dev` for live development, `npm test` and `npm run test:e2e` for checks. Do not open the source HTML directly. See the [implementation and verification record](docs/archive/topics/development-book-c-2026-11-05/IMPLEMENTATION.md). Suggestions in [Issues](https://github.com/Taouyh/now-what-to-do/issues) and Pull Requests are welcome.
 
-[Build Windows / Android](docs/installable-builds.md) · [Publish the website](docs/site-and-readme.md)
+[Build Windows / Android](docs/architecture/native-packages.md) · [Publish the website](docs/architecture/website-publication.md)
 
 <a id="license"></a>
 ## License
@@ -91,3 +91,8 @@ Version 1.4 is the book edition. GitHub Pages builds `master` and publishes the 
 
 Both demos are 59 seconds, with English narration, English and Chinese subtitles, soft music and click sounds. They show the earlier interface; the screenshot above shows the current web app.
 
+## Development
+
+Source lives in `apps/web/`, `apps/android/` and `apps/desktop/`. Platform resources are in `packaging/`, build commands in `scripts/`, and verification in `tests/`. Run `npm ci`, `npm test`, and `npm run build:web` from the repository root. Start the local preview with `npm run preview`. [Documentation](docs/README.md) · [Platform builds](docs/architecture/packaging.md) · [Design](DESIGN.md)
+
+On Windows, after building the web app, double-click [start-local-web.cmd](scripts/start-local-web.cmd) to start the local preview.

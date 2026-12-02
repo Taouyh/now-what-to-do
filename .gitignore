@@ -44,8 +44,41 @@ Thumbs.db
 Desktop.ini
 
 # Local Android SDK, intermediates and private APK signing identity.
-/android/.build/
+/apps/android/.build/
 /android/.signing/
-/android/local.properties
+/apps/android/local.properties
 *.jks
 *.keystore
+
+# Private local entry points and local-only project material.
+/docs/intent/repository-reorganization
+/docs/research
+/media/production
+/nowwhat-video
+/output
+/tmp
+node_modules
+*.pfx
+*.p12
+*.pem
+*.key
+/apps/android/.signing
+/android/.signing
+**/signing.json
+**/local.properties
+
+# Raw captures and drafts stay local. The maintained public films have stable names.
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.aep
+*.prproj
+*.blend
+!/media/published/web-en/film.mp4
+!/media/published/android-build-10/film.mp4
+!/about/assets/mobile-demo.mp4
+!/about/assets/windows-demo.mp4
+!/about/assets/nowwhat-demo-1.4.mp4
+!/about/assets/nowwhat-demo-1.4.1.mp4

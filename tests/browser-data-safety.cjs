@@ -13,7 +13,7 @@ const { fixture } = require('./helpers/app-harness.cjs');
 async function main() {
   const chrome = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
   if (!fs.existsSync(chrome)) throw Error('Chrome not found. Set CHROME_PATH to its executable.');
-  const root = path.resolve(__dirname, '..');
+  const root = path.resolve(__dirname, '../apps/web');
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'now-what-to-do-test-'));
   const server = http.createServer((req, res) => {
     const name = new URL(req.url, 'http://localhost').pathname.slice(1) || 'index.html';

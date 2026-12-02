@@ -9,12 +9,21 @@ if(!(Get-Command $GitHubCli -ErrorAction SilentlyContinue)){throw 'Install GitHu
 $repo='Taouyh/now-what-to-do'
 $version=(Get-Content (Join-Path $root 'package.json') -Raw | ConvertFrom-Json).version
 $tag="v$version"
+$releaseDir=Join-Path $root "dist/release-$version"
+$manifest=[xml](Get-Content -LiteralPath (Join-Path $root 'packaging/android/AndroidManifest.xml') -Raw)
+$buildCode=$manifest.DocumentElement.GetAttribute('versionCode','http://schemas.android.com/apk/res/android')
+if(!$buildCode){throw 'Android versionCode is missing.'}
+$windowsName="Now-What-$version-Windows-x64-Setup.exe"
+$androidName="Now-What-$version-Android-build$buildCode.apk"
 $assets=@(
-  (Join-Path $root "dist/windows/Now-What-$version-Windows-x64-Setup.exe"),
-  (Join-Path $root "dist/android/Now-What-$version-Android.apk"),
-  (Join-Path $root 'dist/SHA256SUMS.txt')
+  (Join-Path $releaseDir $windowsName),
+  (Join-Path $releaseDir $androidName),
+  (Join-Path $releaseDir 'SHA256SUMS.txt')
 )
-$notes=Join-Path $root "docs/releases/$tag.md"
+$releaseEvidence=Join-Path $root "docs/evidence/release-$version"
+$releaseNotes=@(Get-ChildItem -LiteralPath $releaseEvidence -File -Filter '*.md' | Where-Object { $_.BaseName -match '^\d{4}-\d{2}-\d{2}$' } | Sort-Object Name -Descending)
+if(!$releaseNotes){throw "Missing dated release notes in $releaseEvidence"}
+$notes=$releaseNotes[0].FullName
 foreach($file in ($assets+@($notes))){if(!(Test-Path -LiteralPath $file)){throw "Missing release file: $file"}}
 function Invoke-Gh([string[]]$cliArgs){& $GitHubCli @cliArgs;if($LASTEXITCODE -ne 0){throw 'GitHub command failed. No further release steps were run.'}}
 Push-Location $root
@@ -35,7 +44,7 @@ try{
   }
   Invoke-Gh -cliArgs @('auth','status','--hostname','github.com')
   # Tag the exact source commit corresponding to these local builds.
-  $sourcePaths=@('.gitignore','LICENSE','README.md','README.zh-CN.md','README.ja.md','about','index.html','app.js','i18n.js','style.css','package.json','package-lock.json','desktop','android','packaging','scripts','tests','docs/installable-builds.md','docs/site-and-readme.md','docs/minimal-ui-validation.md','docs/releases')
+  $sourcePaths=@('.github','.gitignore','LICENSE','README.md','README.zh-CN.md','README.ja.md','apps','about','media','package.json','package-lock.json','packaging','scripts','tests','docs/architecture','docs/evidence','vite.config.mts','tsconfig.json')
   $changes=& git status --porcelain --untracked-files=all -- @sourcePaths
   if($LASTEXITCODE -ne 0 -or $changes){throw 'Commit the release source and documentation before publishing.'}
   $head=(& git rev-parse HEAD).Trim()
@@ -48,7 +57,12 @@ try{
     $tagLine=if($peeled.Count){$peeled[0]}else{$remoteTags[0]}
     if(($tagLine -split '\s+')[0] -ne $head){throw 'The existing release tag points to different source. Review it before publishing.'}
   }
-  & node tests/package-contents.cjs
+  $builtWindows=Join-Path $root "dist/windows/$windowsName"
+  $builtAndroid=Join-Path $root "dist/android/Now-What-$version-Android.apk"
+  foreach($pair in @(@($builtWindows,$assets[0]),@($builtAndroid,$assets[1]))){
+    if((Get-FileHash -LiteralPath $pair[0]).Hash -ne (Get-FileHash -LiteralPath $pair[1]).Hash){throw "Release input differs from the tested native build: $($pair[1])"}
+  }
+  & node tests/package-contents.cjs --release
   if($LASTEXITCODE -ne 0){throw 'Installer contents do not match the release source.'}
   $checksumPath=$assets[2]
   $expected=@{};foreach($line in Get-Content -LiteralPath $checksumPath){$parts=$line -split '\s+',2;if($parts.Count -eq 2){$expected[$parts[1]]=$parts[0]}}

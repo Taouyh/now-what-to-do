@@ -5,7 +5,7 @@
   "private": true,
   "author": "Taouyh",
   "license": "MIT",
-  "main": "desktop/main.cjs",
+  "main": "apps/desktop/main.cjs",
   "scripts": {
     "web": "npm run build:web && node scripts/serve-web.cjs",
     "start": "powershell -NoProfile -Command \"& './dist/windows/webview2-unpacked/Now What.exe'\"",
@@ -41,12 +41,12 @@
     },
     "files": [
       "dist/web/**",
-      "desktop/**",
-      "packaging/icon.png"
+      "apps/desktop/**",
+      "packaging/icons/icon.png"
     ],
     "win": {
       "target": "nsis",
-      "icon": "packaging/icon.ico",
+      "icon": "packaging/icons/icon.ico",
       "signAndEditExecutable": true
     },
     "nsis": {

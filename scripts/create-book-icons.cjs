@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('@playwright/test');
 const root=path.resolve(__dirname,'..');
-const report=path.join(root,'docs/deployment/book-icons-2026-11-12');
+const report=path.join(root,'test-artifacts/book-icons');
 const C={ink:'#452A1A',leather:'#703C25',brass:'#B18A50',paper:'#F0DFB7',gold:'#F1DCAD'};
 const book=[
  ['Cover shadow','#452A1A','M76 172 Q76 160 90 159 Q182 151 256 179 Q330 151 422 159 Q436 160 436 172 L436 354 Q436 366 424 367 Q330 359 256 385 Q182 359 88 367 Q76 366 76 354 Z'],
@@ -40,15 +40,15 @@ function vector(a,size=108,transform=''){
 function write(rel,body){const p=path.join(root,rel);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,body);}
 async function main(){
  fs.mkdirSync(report,{recursive:true});
- write('packaging/icon.svg',svg());write('packaging/icon-foreground.svg',svg('foreground'));write('packaging/icon-monochrome.svg',svg('mono'));write('packaging/icon-notification.svg',svg('notification'));
- write('packaging/icon-palette.json',JSON.stringify(C,null,2)+'\n');
+ write('packaging/icons/icon.svg',svg());write('packaging/icons/icon-foreground.svg',svg('foreground'));write('packaging/icons/icon-monochrome.svg',svg('mono'));write('packaging/icons/icon-notification.svg',svg('notification'));
+ write('packaging/icons/icon-palette.json',JSON.stringify(C,null,2)+'\n');
  const transform='android:translateX="14.064" android:translateY="14.064" android:scaleX="0.156" android:scaleY="0.156"';
- write('android/res/drawable/app_icon.xml',vector([...tile,...book],108,'android:scaleX="0.2109375" android:scaleY="0.2109375"'));
- write('android/res/drawable/app_icon_background.xml',vector([['Leather',C.leather,'M0 0 H108 V108 H0 Z']]));
- write('android/res/drawable/app_icon_foreground.xml',vector(book,108,transform));
- write('android/res/drawable/app_icon_monochrome.xml',vector(mono,108,transform));
- write('android/res/drawable/ic_stat_nowwhat.xml',vector(mono,24,'android:translateX="-1.824" android:translateY="-1.554" android:scaleX="0.054" android:scaleY="0.054"'));
- for(const api of [26,33])write(`android/res/drawable-anydpi-v${api}/app_icon.xml`,`<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n  <background android:drawable="@drawable/app_icon_background"/>\n  <foreground android:drawable="@drawable/app_icon_foreground"/>\n${api===33?'  <monochrome android:drawable="@drawable/app_icon_monochrome"/>\n':''}</adaptive-icon>\n`);
+ write('packaging/android/res/drawable/app_icon.xml',vector([...tile,...book],108,'android:scaleX="0.2109375" android:scaleY="0.2109375"'));
+ write('packaging/android/res/drawable/app_icon_background.xml',vector([['Leather',C.leather,'M0 0 H108 V108 H0 Z']]));
+ write('packaging/android/res/drawable/app_icon_foreground.xml',vector(book,108,transform));
+ write('packaging/android/res/drawable/app_icon_monochrome.xml',vector(mono,108,transform));
+ write('packaging/android/res/drawable/ic_stat_nowwhat.xml',vector(mono,24,'android:translateX="-1.824" android:translateY="-1.554" android:scaleX="0.054" android:scaleY="0.054"'));
+ for(const api of [26,33])write(`packaging/android/res/drawable-anydpi-v${api}/app_icon.xml`,`<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n  <background android:drawable="@drawable/app_icon_background"/>\n  <foreground android:drawable="@drawable/app_icon_foreground"/>\n${api===33?'  <monochrome android:drawable="@drawable/app_icon_monochrome"/>\n':''}</adaptive-icon>\n`);
  const browser=await chromium.launch({channel:'msedge',headless:true});
  const page=await browser.newPage({viewport:{width:512,height:512},deviceScaleFactor:2});
  const sizes=[16,20,24,32,40,48,64,128,256,512,1024],pngs=[];
@@ -56,11 +56,11 @@ async function main(){
   await page.setViewportSize({width:size,height:size});
   await page.setContent(`<style>html,body{margin:0;background:transparent}svg{display:block;width:${size}px;height:${size}px}</style>${svg()}`);
   const png=await page.screenshot({omitBackground:true,scale:'css'});
-  write(`packaging/icons/icon-${size}.png`,png);if(size<=256)pngs.push({size,png});if(size===512)write('packaging/icon.png',png);
+  write(`packaging/icons/icon-${size}.png`,png);if(size<=256)pngs.push({size,png});if(size===512)write('packaging/icons/icon.png',png);
  }
  const header=Buffer.alloc(6+16*pngs.length);header.writeUInt16LE(1,2);header.writeUInt16LE(pngs.length,4);let offset=header.length;
  pngs.forEach(({size,png},i)=>{const j=6+16*i;header[j]=size===256?0:size;header[j+1]=header[j];header.writeUInt16LE(1,j+4);header.writeUInt16LE(32,j+6);header.writeUInt32LE(png.length,j+8);header.writeUInt32LE(offset,j+12);offset+=png.length;});
- write('packaging/icon.ico',Buffer.concat([header,...pngs.map(x=>x.png)]));
+ write('packaging/icons/icon.ico',Buffer.concat([header,...pngs.map(x=>x.png)]));
  const uri=s=>'data:image/svg+xml;base64,'+Buffer.from(s).toString('base64');
  await page.setViewportSize({width:1040,height:650});
  const mask=(name,radius)=>`<div><div style="width:144px;height:144px;background:${C.leather};border-radius:${radius};overflow:hidden"><img width="216" height="216" style="margin:-36px" src="${uri(svg('foreground'))}"></div><p>${name}</p></div>`;

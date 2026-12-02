@@ -1,7 +1,7 @@
 // Run after build:web and assemble-site. Fresh browser context; synthetic storage only.
 const {chromium,expect}=require('@playwright/test');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'../dist/site'),out=path.resolve(__dirname,'../.cache/promo-141-test');fs.mkdirSync(out,{recursive:true});
+const root=path.resolve(__dirname,'../dist/site'),out=path.resolve(__dirname,'../test-artifacts/promo-141-test');fs.mkdirSync(out,{recursive:true});
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.woff2':'font/woff2','.png':'image/png','.mp4':'video/mp4'};
 const server=http.createServer((req,res)=>{
  const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);

@@ -1,7 +1,7 @@
 import {test,expect,type Page} from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
-const out=path.resolve('docs/development/book-c-2026-11-05/independent-evidence');
+const out=path.resolve('test-artifacts/independent');
 const req={computer:false,audio:false,speech:false,uninterrupted:false};
 function fixture(n=2):any {return {version:2,goals:[],tasks:Array.from({length:n},(_,i)=>({id:`synthetic-${i}`,name:`合成活动 ${i+1}`,description:`合成说明 ${i+1}`,requirements:{...req}})),completed:[],preferences:{time:15,language:'zh-CN',conditions:{computer:true,audio:true,speech:true,interrupted:true}},theme:'light',unknown:{preserve:'yes'}};}
 async function boot(page:Page,d=fixture(),timer?:any){await page.addInitScript(({d,timer})=>{if(!localStorage.getItem('whatToDoData'))localStorage.setItem('whatToDoData',JSON.stringify(d));if(timer&&!sessionStorage.getItem('timerSeed')){localStorage.setItem('activeTimer',JSON.stringify(timer));sessionStorage.setItem('timerSeed','yes');}}, {d,timer});await page.goto('http://127.0.0.1:8766/');}

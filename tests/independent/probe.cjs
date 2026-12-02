@@ -1,6 +1,6 @@
 const {chromium}=require('@playwright/test');
 const fs=require('node:fs'),path=require('node:path');
-const out=path.resolve('docs/development/book-c-2026-11-05/independent-evidence');
+const out=path.resolve('test-artifacts/independent');
 const dir=path.resolve('dist/web');
 const http=require('node:http');
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2'};

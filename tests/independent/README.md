@@ -1,13 +1,13 @@
 # Independent acceptance scripts
 
-Copied without product changes from the separate GPT acceptance worktree `C:\Users\fengcai\.codex\worktrees\cd53\now-what-to-do`. The report is at `docs/development/book-c-2026-11-05/INDEPENDENT-TEST.md`; that worktree retains the original screenshots and traces.
+Copied without product changes from the separate GPT acceptance worktree `C:\Users\fengcai\.codex\worktrees\cd53\now-what-to-do`. The report is at `docs/archive/topics/development-book-c-2026-11-05/INDEPENDENT-TEST.md`; that worktree retains the original screenshots and traces.
 
 From the repository root on Windows with Edge installed:
 
 ```powershell
 npm ci --ignore-scripts
 npm run build:web
-New-Item -ItemType Directory -Force docs/development/book-c-2026-11-05/independent-evidence
+New-Item -ItemType Directory -Force test-artifacts/independent
 npx playwright test --config tests/independent/config.ts
 npx playwright test --config tests/independent/defects.config.ts
 node tests/independent/conditions.cjs

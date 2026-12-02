@@ -27,7 +27,7 @@ test('installable apps start in English on Chinese and Japanese systems and reta
 test('the Android adapter supplies the installed-app default before language initialization',()=>{
   const context={MutationObserver:class{observe(){}},document:{documentElement:{}},addEventListener(){}};
   context.window=context;vm.createContext(context);
-  vm.runInContext(fs.readFileSync(path.join(__dirname,'../android/native-android.js'),'utf8'),context);
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../apps/android/native-android.js'),'utf8'),context);
   assert.equal(context.nativeApp.defaultLanguage,'en');
   assert.equal(context.nativeApp.productName,'Now What');
   const a=boot({}, {},{languages:['ja-JP'],nativeApp:context.nativeApp});
@@ -77,11 +77,11 @@ test('time, sentences and hostile interpolations are formatted without translati
 });
 test('every explicit static and dynamic UI key has complete English and Japanese translations',()=>{
   const a=boot();const messages=a.json('MESSAGES');
-  const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-  const app=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
+  const html=fs.readFileSync(path.join(__dirname,'../apps/web/index.html'),'utf8');
+  const app=fs.readFileSync(path.join(__dirname,'../apps/web/app.js'),'utf8');
   const keys=[...html.matchAll(/data-i18n(?:-(?:placeholder|aria-label|title))?="([^"]+)"/g)].map(m=>m[1]);
   keys.push(...[...app.matchAll(/tr\('([^']+)'/g)].map(m=>m[1]));
-  for(const file of ['src/ui/book.ts','src/ui/pages.ts']){
+  for(const file of ['apps/web/src/ui/book.ts','apps/web/src/ui/pages.ts']){
     const source=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
     keys.push(...[...source.matchAll(/tr\('([^']+)'/g)].map(m=>m[1]));
     keys.push(...[...source.matchAll(/translated\('[^']+', '([^']+)'/g)].map(m=>m[1]));
