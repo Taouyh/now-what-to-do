@@ -1,6 +1,6 @@
 // Real installer/uninstaller in a unique test directory; registry and shortcuts are disabled.
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),{spawnSync}=require('node:child_process');
-const root=path.resolve(__dirname,'..'),version=require('../package.json').version;
+const root=path.resolve(__dirname,'..'),version=require('../package.json').windowsVersion;
 async function run(){
  const dir=await fs.mkdtemp(path.join(root,'test-artifacts/installer-'));
  const install=path.join(dir,'Folder with spaces');

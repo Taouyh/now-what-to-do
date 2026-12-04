@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 & npm.cmd --prefix $root run build:web
 if($LASTEXITCODE -ne 0){throw 'Web build failed.'}
-$version=(Get-Content (Join-Path $root 'package.json') -Raw | ConvertFrom-Json).version
+$version=(Get-Content (Join-Path $root 'package.json') -Raw | ConvertFrom-Json).windowsVersion
 $sdk=Join-Path $root '.cache/webview2/sdk'
 $bootstrap=Join-Path $root '.cache/webview2/MicrosoftEdgeWebview2Setup.exe'
 if(!(Test-Path "$sdk/build/native/include/WebView2.h")){throw 'Run scripts/setup-webview2.ps1 first.'}
