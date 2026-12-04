@@ -105,7 +105,7 @@ for (const width of [1531, 390, 320]) {
       await nav(page, 'settings');
     }
     await page.locator('[data-language="ja"]').click(); await nav(page, 'tasks'); await page.locator('.task-edit').click();
-    expect(await page.locator('#modal .focus-restriction-tip').first().textContent()).not.toBe('必须用电脑');
+    expect(await page.locator('#modal .focus-restriction-tip').first().textContent()).toBe('パソコンが必要');
     await page.keyboard.press('Tab'); await page.locator('#modal .focus-restriction').first().focus();
     await expect(page.locator('#modal .focus-restriction-tip').first()).toHaveCSS('visibility', 'visible');
     expect(failures).toEqual([]);

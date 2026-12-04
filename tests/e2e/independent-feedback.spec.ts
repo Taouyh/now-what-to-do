@@ -15,9 +15,9 @@ async function custom(page: Page, draft = '') {
   await page.locator('#customMinutes').fill(draft);
 }
 const tipText: Record<string, string[]> = {
-  'zh-CN': ['必须用电脑', '必须听音频', '需要出声', '不便中断'],
-  en: ['Requires a computer', 'Requires audio', 'Requires speaking aloud', 'Hard to pause'],
-  ja: ['パソコンが必要', '音声を聞く必要あり', '声を出す必要あり', '中断しにくい'],
+  'zh-CN': ['需要用电脑', '需要听音频', '需要出声', '需要不被打断'],
+  en: ['Requires a computer', 'Requires audio', 'Requires speaking aloud', 'Requires uninterrupted time'],
+  ja: ['パソコンが必要', '音声を聞く必要あり', '声を出す必要あり', '中断されない時間が必要'],
 };
 
 for (const width of [1531, 390, 320]) for (const language of ['zh-CN', 'en', 'ja']) {

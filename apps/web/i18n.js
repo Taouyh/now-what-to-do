@@ -343,6 +343,18 @@ const MESSAGES={
     "en": "Requirements (optional)",
     "ja": "必要な条件（任意）"
   },
+  "任务要求": {
+    "en": "Task requirements",
+    "ja": "タスクの要件"
+  },
+  "需要用电脑": {
+    "en": "Requires a computer",
+    "ja": "パソコンが必要"
+  },
+  "需要不被打断": {
+    "en": "Requires uninterrupted time",
+    "ja": "中断されない時間が必要"
+  },
   "必须用电脑": {
     "en": "Requires a computer",
     "ja": "パソコンが必要"

@@ -150,13 +150,7 @@
 
 .book .focus-restrictions {
   --restriction-size: 36px;
-  --restriction-icon-size: 20px;
   --restriction-gap: 8px;
-  --restriction-radius: 10px;
-  --restriction-bg: #eed9b7;
-  --restriction-fg: #7a4f34;
-  --restriction-selected-bg: #87563a;
-  --restriction-selected-fg: #fff1d8;
   --restriction-tip-bg: #1e1a17;
   --restriction-tip-fg: #fff;
   position: absolute;
@@ -192,17 +186,10 @@
   min-height: 0;
   margin: 0;
   padding: 0;
-  border: 1px solid #a8855466;
-  border-radius: var(--restriction-radius);
-  background: var(--restriction-bg);
-  color: var(--restriction-fg);
-  transition: background-color 165ms ease, color 165ms ease, border-color 165ms ease;
-}
-
-.book .focus-restriction[aria-pressed='true'] {
-  border-color: var(--restriction-selected-bg);
-  background: var(--restriction-selected-bg);
-  color: var(--restriction-selected-fg);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
 }
 
 .book .focus-restriction:focus-visible {
@@ -210,14 +197,46 @@
   outline-offset: 2px;
 }
 
-.book .focus-restriction svg {
-  width: var(--restriction-icon-size);
-  height: var(--restriction-icon-size);
+/* The approved glyphs sit in a 36px frame within the mouse or touch target. */
+.focus-restriction[data-condition='computer'] {
+  --task-icon: url('./condition-icons/computer.svg');
+  --focus-icon: url('./condition-icons/focus-computer-off.svg');
+  --focus-selected: url('./condition-icons/focus-computer-on.svg');
 }
 
-.focus-restriction[aria-pressed='false'] svg:nth-of-type(2),
-.focus-restriction[aria-pressed='true'] svg:first-of-type {
-  display: none;
+.focus-restriction[data-condition='audio'] {
+  --task-icon: url('./condition-icons/audio.svg');
+  --focus-icon: url('./condition-icons/focus-audio-off.svg');
+  --focus-selected: url('./condition-icons/focus-audio-on.svg');
+}
+
+.focus-restriction[data-condition='speech'] {
+  --task-icon: url('./condition-icons/speech.svg');
+  --focus-icon: url('./condition-icons/focus-speech-off.svg');
+  --focus-selected: url('./condition-icons/focus-speech-on.svg');
+}
+
+.focus-restriction[data-condition='interrupted'] {
+  --task-icon: url('./condition-icons/clock.svg');
+  --focus-icon: var(--task-icon);
+  --focus-selected: url('./condition-icons/focus-interrupted-on.svg'), url('./condition-icons/focus-home-selection.svg');
+}
+
+.focus-restriction .condition-icon {
+  width: 36px;
+  height: 36px;
+  background-image: var(--focus-icon);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.focus-restriction[aria-pressed='true'] .condition-icon {
+  background-image: var(--focus-selected);
+}
+
+.desktop-task-conditions .focus-restriction {
+  --focus-icon: var(--task-icon);
+  --focus-selected: var(--task-icon), url('./condition-icons/task-selection.svg');
 }
 
 .focus-restriction-tip {
@@ -513,10 +532,8 @@
 
 html[data-theme=dark] .book .inline-control-pill { background: #503d2c; }
 html[data-theme=dark] .book .inline-control-time[data-editing] input { caret-color: var(--ink); }
-html[data-theme=dark] .book .focus-restrictions {
-  --restriction-bg: #503d2c;
-  --restriction-fg: var(--ink);
-  --restriction-selected-bg: #895332;
+html[data-theme=dark] .focus-restriction[aria-pressed='false'] .condition-icon {
+  filter: brightness(0) invert(.9);
 }
 html[data-theme=dark] .book .desktop-task-editor .description-field {
   background-image: linear-gradient(#38291ed9,#38291ed9), var(--task-paper);
@@ -602,12 +619,12 @@ html[data-web-controls] .mobile-book #homeWorkspace .completion-feedback { grid-
     box-shadow: 0 3px 8px #29180a33;
   }
   .book .inline-control-frame .focus-restriction {
-    grid-template-columns: 20px 1fr;
+    grid-template-columns: 36px 1fr;
     gap: 6px;
     width: 100%;
     height: auto;
     min-height: 44px;
-    padding: 5px 7px;
+    padding: 4px;
     text-align: start;
   }
   .book .inline-control-frame .focus-restriction-tip {

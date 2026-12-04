@@ -9,8 +9,8 @@ export function mountTaskEditor(runtime) {
   const editor = modal.querySelector('.activity-dialog');
   editor.classList.add('desktop-task-editor');
   const heading = editor.querySelector('#requirementsOptions > summary > span');
-  heading.dataset.i18n = '专注条件';
-  heading.textContent = runtime.tr('专注条件');
+  heading.dataset.i18n = '任务要求';
+  heading.textContent = runtime.tr('任务要求');
 
   const toolbar = editor.querySelector('.activity-requirements');
   const legacy = document.createElement('div');
@@ -21,7 +21,8 @@ export function mountTaskEditor(runtime) {
 
   const setSelected = mountRestrictionOptions(toolbar, {
     tr: runtime.tr,
-    labels: { computer: '必须用电脑', audio: '必须听音频', speech: '需要出声', interrupted: '不便中断' },
+    groupLabel: heading.dataset.i18n,
+    labels: { computer: '需要用电脑', audio: '需要听音频', speech: '需要出声', interrupted: '需要不被打断' },
     onChange: selected => {
       for (const [key, id] of Object.entries(fields)) document.getElementById(id).checked = selected.includes(key);
     },

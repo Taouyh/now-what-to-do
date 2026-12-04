@@ -1,36 +1,19 @@
 import conditions from './icons.json';
 
-const namespace = 'http://www.w3.org/2000/svg';
 const dismissDelay = 300;
-const restrictionSlash = 'M2.6 17.4 17.4 2.6';
 let toolbarCount = 0;
 
-function makeConditionIcon(condition, selected) {
-  const svg = document.createElementNS(namespace, 'svg');
-  svg.setAttribute('viewBox', '0 0 20 20');
-  svg.setAttribute('fill', 'none');
-  svg.setAttribute('stroke', 'currentColor');
-  svg.setAttribute('stroke-width', '1.8');
-  svg.setAttribute('stroke-linecap', 'round');
-  svg.setAttribute('stroke-linejoin', 'round');
-  svg.setAttribute('aria-hidden', 'true');
-  const path = document.createElementNS(namespace, 'path');
-  const slash = selected && condition.id !== 'interrupted' ? ` ${restrictionSlash}` : '';
-  path.setAttribute('d', (selected ? condition.restricted : condition.base) + slash);
-  svg.append(path);
-  return svg;
-}
-
-export function mountRestrictionOptions(toolbar, { initial = [], onChange, tr, labels = {} } = {}) {
+export function mountRestrictionOptions(toolbar, { initial = [], onChange, tr, groupLabel = '专注条件', labels = {} } = {}) {
   let selected = new Set(initial);
   toolbar.classList.add('focus-restrictions');
   toolbar.setAttribute('role', 'group');
-  toolbar.dataset.i18nAriaLabel = '专注条件';
-  toolbar.setAttribute('aria-label', tr('专注条件'));
+  toolbar.dataset.i18nAriaLabel = groupLabel;
+  toolbar.setAttribute('aria-label', tr(groupLabel));
   const renderOptions = conditions.map(condition => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'focus-restriction';
+    button.dataset.condition = condition.id;
     const label = labels[condition.id] ?? condition.label;
     button.dataset.i18nAriaLabel = label;
     button.setAttribute('aria-label', tr(label));
@@ -39,7 +22,10 @@ export function mountRestrictionOptions(toolbar, { initial = [], onChange, tr, l
     tooltip.setAttribute('aria-hidden', 'true');
     tooltip.dataset.i18n = label;
     tooltip.textContent = tr(label);
-    button.append(makeConditionIcon(condition, false), makeConditionIcon(condition, true), tooltip);
+    const icon = document.createElement('span');
+    icon.className = 'condition-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    button.append(icon, tooltip);
     function render() { button.setAttribute('aria-pressed', String(selected.has(condition.id))); }
     button.addEventListener('click', () => {
       if (selected.has(condition.id)) selected.delete(condition.id);

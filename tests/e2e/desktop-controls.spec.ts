@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 
-for (const [language, conditions, restricted, required] of [
-  ['zh-CN', '专注条件', '不方便使用电脑', '必须用电脑'],
-  ['en', 'Focus conditions', 'Cannot use a computer', 'Requires a computer'],
-  ['ja', '集中条件', 'パソコンが使えない', 'パソコンが必要'],
+for (const [language, conditions, restricted, required, groupName] of [
+  ['zh-CN', '专注条件', '不方便使用电脑', '需要用电脑', '任务要求'],
+  ['en', 'Focus conditions', 'Cannot use a computer', 'Requires a computer', 'Task requirements'],
+  ['ja', '集中条件', 'パソコンが使えない', 'パソコンが必要', 'タスクの要件'],
 ]) test(`desktop controls use real activity, timer and journal data in ${language}`, async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -16,10 +16,20 @@ for (const [language, conditions, restricted, required] of [
   }, language);
   await page.goto('/#tasks');
   await page.locator('.task-edit').click();
-  const requirement = page.locator('#modal .focus-restriction').first();
+  const group = page.getByRole('group', { name: groupName, exact: true });
+  await expect(page.locator('#requirementsOptions > summary')).toHaveText(groupName);
+  await expect(group.locator('button[aria-pressed="false"]')).toHaveCount(4);
+  const requirement = group.getByRole('button').first();
   await expect(requirement).toHaveAccessibleName(required);
   await requirement.click();
   await page.locator('#saveActivity').click();
+  await page.locator('.small-action').click();
+  await expect(group.locator('button[aria-pressed="false"]')).toHaveCount(4);
+  await page.locator('#cancelActivity').click();
+  await page.locator('.task-edit').click();
+  await expect(requirement).toHaveAttribute('aria-pressed', 'true');
+  await expect(group.locator('button[aria-pressed="false"]')).toHaveCount(3);
+  await page.locator('#cancelActivity').click();
   await page.locator('[data-page="home"]').click();
   await page.getByRole('button', { name: conditions, exact: true }).click();
   const restriction = page.getByRole('button', { name: restricted, exact: true });
