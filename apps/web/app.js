@@ -689,7 +689,7 @@ function finishTimer(expectedCompletionId,{restart=false,confirmedState=null}={}
       pausedDurationMs:pausedMs,extensionDurationMs:extensionMs,extensionDuration:extensionMs/60000};
     if(x.legacyTimerSnapshot)record.timerRecoveryOriginal=x.legacyTimerSnapshot;
     d.completed.push(record);
-    if (!restart && !webControls) d.preferences = { ...d.preferences, conditions: initialConditions() };
+    if (!restart) d.preferences = { ...d.preferences, conditions: initialConditions() };
     if(!save())return false;
   }
   stopTimerLoop();clearTimeout(timerPauseWatch);
@@ -703,7 +703,7 @@ function finishTimer(expectedCompletionId,{restart=false,confirmedState=null}={}
   timerCleanupId=x.completionId;
   if(!setTimerState(null)){renderTimer();return false}
   timerCleanupId=null;
-  if (!webControls) conditions = emptyConditions();
+  conditions = initialConditions();
   syncHomeControls();
   completionFeedback = { taskId: x.taskId, taskName: record.taskName, editing: false, draft: '' };
   cur=null;recommendationSkipped.clear();nextStepEditor=null;renderTimer();page('home',{avoidActivityId:x.taskId});
