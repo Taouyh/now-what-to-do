@@ -24,26 +24,17 @@ function copy(source, destination) {
 try {
   copy('dist/web', '.');
   for (const name of ['index.html', 'about.css', 'about.js']) copy('about/' + name, 'about/' + name);
-  const images = ['activity.webp', 'app-icon-1.4.3.png', 'book-calendar.webp', 'book-home.webp',
-    'mobile-demo.gif', 'mobile-demo.mp4', 'mobile-poster.jpg', 'nowwhat-demo-1.4.1.mp4',
-    'nowwhat-demo-1.4.mp4', 'windows-demo.gif', 'windows-demo.mp4', 'windows-poster.jpg'];
+  copy('about/assets/app-icon-1.4.3.png', 'about/assets/app-icon-1.4.3.png');
   for (const locale of ['en', 'ja', 'zh-CN']) {
-    images.push('journal-1.4.4-' + locale + '.jpg');
-    for (const screen of ['conditions', 'recovery', 'start', 'today']) images.push(screen + '-' + locale + '.png');
+    if (locale !== 'en') copy('about/index.html', 'about/' + locale + '.html');
+    const journal = 'about/assets/journal-1.4.4-' + locale + '.jpg';
     const home = 'docs/images/web-home-2026-11-26-' + locale + '.jpg';
+    copy(journal, journal);
     copy(home, home);
   }
-  for (const image of images) copy('about/assets/' + image, 'about/assets/' + image);
-  const films = [
-    ['web-en', 'desktop-demo-2026-11'],
-    ['android-build-10', 'android-demo-1.4.3-build10'],
-  ];
-  for (const [variant, legacy] of films) {
-    const directory = 'media/published/' + variant;
-    for (const [file, extension] of [['film.mp4', 'mp4'], ['poster.png', 'png']]) {
-      copy(directory + '/' + file, directory + '/' + file);
-      copy(directory + '/' + file, 'about/assets/' + legacy + '.' + extension);
-    }
+  for (const file of ['film.mp4', 'poster.png']) {
+    const asset = 'media/published/web-en/' + file;
+    copy(asset, asset);
   }
   const commit = process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
   fs.writeFileSync(path.join(next, 'release.json'), JSON.stringify({ version: require('../package.json').version, commit }));
@@ -59,4 +50,4 @@ try {
   // If restoring the previous site failed, leave its backup available.
   if (fs.existsSync(site) || !fs.existsSync(previous)) fs.rmSync(staging, { recursive: true, force: true });
 }
-console.log('Assembled dist/site: app, introduction page and approved films');
+console.log('Assembled dist/site: app, introduction page and approved walkthrough');

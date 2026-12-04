@@ -11,34 +11,34 @@
   <a href="https://github.com/Taouyh/now-what-to-do/releases"><img src="https://img.shields.io/github/downloads/Taouyh/now-what-to-do/total?color=5b6650" alt="ダウンロード数"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-5b6650" alt="MIT ライセンス"></a>
 </p>
-<p align="center"><a href="https://taouyh.github.io/now-what-to-do/">最新のWeb版を使う</a> · <a href="https://taouyh.github.io/now-what-to-do/about/">紹介ページ</a></p>
+<p align="center"><a href="https://taouyh.github.io/now-what-to-do/index.html">最新のWeb版を使う</a> · <a href="https://taouyh.github.io/now-what-to-do/about/ja.html">紹介ページ</a></p>
 
-<p align="center"><img src="docs/images/web-home-2026-11-26-ja.jpg" width="820" alt="現在のデスクトップWeb版：時間を直接入力し、集中条件を選び、次の一歩を編集できます。"></p>
+<p align="center"><a href="https://taouyh.github.io/now-what-to-do/about/ja.html#demo"><img src="media/published/web-en/poster.png" width="820" alt="NowWhat 操作デモ"></a></p>
 
-<p align="center"><a href="https://taouyh.github.io/now-what-to-do/about/#demo">PC版デモ</a> · <a href="https://taouyh.github.io/now-what-to-do/about/#android-demo">Android版デモ</a></p>
+<p align="center"><a href="https://taouyh.github.io/now-what-to-do/about/ja.html#demo">NowWhat 操作デモ</a> · 59秒 · 英語音声、字幕は上段が英語、下段が中国語です。</p>
 
 <a id="features"></a>
 
-**Web版の更新 · 11月26日：**空き時間を直接入力し、アイコンで集中条件を選び、ホーム画面で次の一歩を編集できます。[今すぐ使う](https://taouyh.github.io/now-what-to-do/)。
 ## できること
 
 - **迷ったら、ひとつ。** 読書、絵、語学などを登録。提案から選んだり、別の候補や自分の一覧から選べます。
 - **次の一歩が見える。** 「第5章から続ける」などのメモを残せます。デスクトップWeb版では、おすすめの下にあるメモをクリックして編集し、Enterキーまたはメモの外側のクリックで保存します。
 - **変えた候補は、今回は出さない。** しっくりこなければ次へ。候補がなくなったら、もう一度見るか自分で選べます。
-- **今の状況に合わせる。** デスクトップWeb版では「集中条件」をクリックし、パソコンを使えない、音を聞けない、声を出せない、中断されるかもしれない条件を選びます。アイコンにマウスを重ねると説明が表示され、選択は保存されます。
+- **今の状況に合わせる。** デスクトップWeb版では「集中条件」をクリックし、パソコンを使えない、音を聞けない、声を出せない、中断されるかもしれない条件を選びます。アイコンにマウスを重ねると説明が表示されます。活動を終えると4つの条件はリセットされ、選んだ時間はそのまま残ります。
 - **空いた時間で。** デスクトップWeb版では分数をクリックし、今回使う時間を **5〜180** の整数で直接入力します。スマホではタップして用意された時間や好きな時間を選びます。
 - **戻って、続きを。** 実行中のタイマーはバックグラウンドでも元の終了時刻を保ちます。終了後は「続ける」か「終了して記録」を選択。一時停止中のタイマーは停止したままです。
 - **今日を振り返る。** 同じ活動の記録をまとめ、回数と合計時間を表示。各回の記録を開いて確認できます。
-- **好みに合わせて。** ライト・ダークテーマ、英語・中国語・日本語。Windows・Android・ブラウザに対応。
+- **好みに合わせて。** ライト・ダークテーマ、英語・中国語・日本語。
 
 <a id="download"></a>
 ## ダウンロード
 
+パソコンでもスマートフォンでも、ブラウザで利用できます。Windows ではインストーラーも選べます。
+
 | 環境 | 入手先 | 必要なもの |
 | --- | --- | --- |
-| Windows | [インストーラー](https://github.com/Taouyh/now-what-to-do/releases/download/v1.4.4/Now-What-1.4.4-Windows-x64-Setup.exe) · 13.3 MiB | Windows 10 / 11、64ビット |
-| Android | [APK をダウンロード](https://github.com/Taouyh/now-what-to-do/releases/download/v1.4.4/Now-What-1.4.4-Android-build11.apk) · 11.6 MiB | Android 7.0以降 |
-| Web | [ブラウザで開く](https://taouyh.github.io/now-what-to-do/) | インストール不要 |
+| Windows | [インストーラー](https://github.com/Taouyh/now-what-to-do/releases/download/v1.4.6/Now-What-1.4.6-Windows-x64-Setup.exe) · 13.2 MiB | Windows 10 / 11、64ビット |
+| Web | [ブラウザで開く](https://taouyh.github.io/now-what-to-do/index.html) | インストール不要 |
 
 無料、登録不要。インストール版はオフラインで使え、初回は英語です。**設定**で言語を変更できます。Web版はブラウザの言語に合わせて起動します。
 
@@ -48,8 +48,7 @@
 <summary>インストールと更新について</summary>
 
 - Windows はシステムの WebView2 を使います。未導入の場合のみセットアップ中にダウンロードします。インストーラーは未署名のため、「不明な発行元」と表示される場合があります。
-- Android は新しい WebView が必要です。パッケージと署名は確認済みですが、実機での動作は未検証です。
-- 1.1–1.4 からは上書きで更新できます。データの保存場所は同じです。Android は先にアンインストールしないでください。
+- 1.1〜1.4 の Windows 版からは上書きで更新できます。データの保存場所は同じです。
 - **Windows 1.0** からは、旧版でバックアップを書き出し、新版の設定で復元してください。自動移行はありません。進行中のタイマーはバックアップに含まれません。
 - [すべてのリリース](https://github.com/Taouyh/now-what-to-do/releases) · [詳しいインストール・更新手順](docs/architecture/native-packages.md)
 
@@ -62,9 +61,7 @@
 2. **空いている時間を選ぶ。** デスクトップWeb版では5〜180分を直接入力し、「集中条件」で今の制約を選びます。
 3. **開始を押す。** 終わったら終了を押すと、使った時間が保存されます。
 
-
-
-[PC版デモ](https://taouyh.github.io/now-what-to-do/about/#demo) · [Android版デモ](https://taouyh.github.io/now-what-to-do/about/#android-demo) · [1.4.4 の更新内容](https://github.com/Taouyh/now-what-to-do/releases/tag/v1.4.4)
+[1.4.6 の更新内容](https://github.com/Taouyh/now-what-to-do/releases/tag/v1.4.6)
 
 <a id="privacy"></a>
 ## データとプライバシー
@@ -78,16 +75,12 @@
 
 1.4 はブック版です。GitHub Pages は `master` からアプリと3言語の紹介ページをビルドします。Node.js 24 で `npm ci` と `npm run web` を実行してください。
 
-[Windows / Android のビルド](docs/architecture/native-packages.md) · [紹介ページの公開](docs/architecture/website-publication.md)
+[Windows 版のビルド](docs/architecture/native-packages.md) · [紹介ページの公開](docs/architecture/website-publication.md)
 
 <a id="license"></a>
 ## ライセンス
 
 [MIT](LICENSE) © 2026 Taouyh。使用・変更・共有できます。ライセンス表記を残してください。
-
-[PC版デモ](https://taouyh.github.io/now-what-to-do/about/#demo) · [Android版デモ](https://taouyh.github.io/now-what-to-do/about/#android-demo) · [編集可能な Figma 紹介ページ](https://www.figma.com/design/EUoXZR1hDJUUPVAtrDxpE5?node-id=367-4469)
-
-どちらも59秒。英語ナレーション、英語・中国語字幕、穏やかな音楽とクリック音付きです。動画は以前の画面です。現在のWeb版は上のスクリーンショットとオンライン体験で確認できます。
 
 ## 開発
 
