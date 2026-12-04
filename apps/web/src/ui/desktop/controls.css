@@ -123,6 +123,12 @@
   text-decoration: none;
 }
 
+/* Keep the completed task note anchored when only one activity is eligible. */
+.book #homeWorkspace .home-entries #random.hide {
+  display: flex !important;
+  visibility: hidden;
+}
+
 .book #homeWorkspace:has(.inline-control-time) .recommendation-empty .quiet-link {
   text-decoration: none;
 }

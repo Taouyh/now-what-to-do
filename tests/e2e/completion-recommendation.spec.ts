@@ -71,3 +71,45 @@ for (const scenario of [
     });
   });
 }
+
+for (const viewport of [{ width: 1531, height: 715 }, { width: 390, height: 844 }]) {
+  test(`completion note stays in place when the alternate action toggles at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.addInitScript(() => {
+      localStorage.setItem('whatToDoData', JSON.stringify({
+        version: 2, goals: [], completed: [], theme: 'light',
+        preferences: { language: 'zh-CN', time: 15, conditions: {} },
+        tasks: [
+          { id: 'computer', name: '整理笔记', requirements: { computer: true } },
+          { id: 'paper', name: '读书', requirements: {} },
+        ],
+      }));
+    });
+    await page.goto('/');
+    await page.locator('.bookmarks [data-page="tasks"]').click();
+    await page.locator('.task-strip').filter({ hasText: '整理笔记' }).locator('.task-play').click();
+    await page.locator('#earlyTimer').click();
+    await expect(page.locator('#recommendedTaskName')).toHaveText('读书');
+
+    const note = page.locator('.continuation-trigger');
+    const alternate = page.locator('#random');
+    const computer = page.locator('.inline-control-frame [data-condition="computer"]');
+    await page.locator('#focusConditionsTrigger').click();
+    await expect(note).toContainText('整理笔记');
+    await expect(alternate).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const noteTop = () => note.evaluate(node => node.getBoundingClientRect().top);
+    const originalTop = await noteTop();
+
+    await computer.click();
+    await expect(alternate).toBeHidden();
+    await alternate.evaluate(node => node.focus());
+    await expect(alternate).not.toBeFocused();
+    expect(await noteTop()).toBe(originalTop);
+
+    await computer.click();
+    await expect(alternate).toBeVisible();
+    await expect(note).toContainText('整理笔记');
+    expect(await noteTop()).toBe(originalTop);
+  });
+}
